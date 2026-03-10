@@ -1,1 +1,1 @@
-export { default } from './GameDoanSo';
+export { default } from './OanTuTi';

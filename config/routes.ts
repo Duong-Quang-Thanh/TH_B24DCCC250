@@ -54,6 +54,33 @@
 		icon: 'FileOutlined',
 		component: './Bai2',
 	},
+	{
+		path: '/baitap',
+		name: 'BaiTap',
+		icon: 'FileOutlined',
+		routes: [
+			{
+				path: '/baitap',
+				component: './Baitap',
+			},
+			{
+				path: '/baitap/van-bang',
+				component: './Baitap/VanBang',
+			},
+			{
+				path: '/baitap/so-van-bang',
+				component: './Baitap/SoVanBang',
+			},
+			{
+				path: '/baitap/tra-cuu',
+				component: './Baitap/TraCuu',
+			},
+			{
+				path: '/baitap/cau-hinh',
+				component: './Baitap/CauHinh',
+			},
+		],
+	},
 
 	// DANH MUC HE THONG
 	// {

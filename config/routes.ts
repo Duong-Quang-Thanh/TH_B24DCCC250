@@ -55,6 +55,12 @@
 		component: './Bai2',
 	},
 	{
+		path: '/bai5',
+		name: 'Bai5',
+		icon: 'FileOutlined',
+		component: './Bai5/applications',
+	},
+	{
 		path: '/baitap',
 		name: 'BaiTap',
 		icon: 'FileOutlined',

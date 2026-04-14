@@ -7,24 +7,6 @@ import routes from './routes';
 
 export default defineConfig({
 	hash: true,
-	antd: {},
-	dva: {
-		hmr: true,
-	},
-	layout: {
-		// https://umijs.org/zh-CN/plugins/plugin-layout
-		locale: true,
-		...defaultSettings,
-	},
-	// https://umijs.org/zh-CN/plugins/plugin-locale
-	locale: {
-		// enable: true,
-		default: 'vi-VN',
-		antd: true,
-		// default true, when it is true, will use `navigator.language` overwrite default
-		baseNavigator: false,
-		// baseSeparator: '_',
-	},
 	dynamicImport: {
 		loading: '@ant-design/pro-layout/es/PageLoading',
 	},
@@ -37,9 +19,6 @@ export default defineConfig({
 		'primary-color': defaultSettings.primaryColor,
 		'border-radius-base': defaultSettings.borderRadiusBase,
 	},
-	// esbuild is father build tools
-	// https://umijs.org/plugins/plugin-esbuild
-	esbuild: {},
 	title: false,
 	ignoreMomentLocale: true,
 	// proxy: proxy[REACT_APP_ENV || 'dev'],
@@ -48,12 +27,6 @@ export default defineConfig({
 	},
 	// Fast Refresh 热更新
 	fastRefresh: {},
-
-	nodeModulesTransform: {
-		type: 'none',
-	},
-	// mfsu: {},
-	webpack5: {},
 	exportStatic: {},
 	define: Object.entries(process.env).reduce((result, [key, value]) => {
 		if (key.startsWith('APP_CONFIG_')) {

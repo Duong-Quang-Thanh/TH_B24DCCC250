@@ -5,6 +5,7 @@
 		"target": "esnext",
 		"lib": ["esnext", "dom"],
 		"sourceMap": true,
+		"ignoreDeprecations": "6.0",
 		"baseUrl": ".",
 		"jsx": "react-jsx",
 		"resolveJsonModule": true,
@@ -19,8 +20,7 @@
 		"strict": true,
 		"paths": {
 			"@/*": ["./src/*"],
-			"@@/*": ["./src/.umi/*"],
-			"react": ["./node_modules/@types/react"]
+			"@@/*": ["./src/.umi/*"]
 		}
 	},
 	"include": [

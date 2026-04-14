@@ -7,7 +7,7 @@ import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Tabs, message } from 'antd';
 import React, { useState } from 'react';
 // import Recaptcha from 'react-recaptcha';
-import { history, useIntl, useModel } from 'umi';
+import { history, useModel } from 'umi';
 import styles from './index.less';
 
 const Login: React.FC = () => {
@@ -19,8 +19,18 @@ const Login: React.FC = () => {
 	const [visibleCaptcha, setVisibleCaptcha] = useState<boolean>(false);
 	// const [visibleCaptcha2, setVisibleCaptcha2] = useState<boolean>(false);
 	// const recaptchaRef = useRef(null);
-	const intl = useIntl();
 	const [form] = Form.useForm();
+
+	// i18n strings - disabled useIntl as it's not available in UMI v3
+	const i18nStrings = {
+		loginSuccess: 'Login successful',
+		loginFailure: 'Login failed',
+		accountTab: 'Account Login',
+		accountAdminTab: 'Admin Login',
+		usernamePlaceholder: 'Enter username',
+		passwordPlaceholder: 'Enter password',
+		submitBtn: 'Submit',
+	};
 
 	/**
 	 * Xử lý token, get info sau khi đăng nhập
@@ -38,11 +48,7 @@ const Login: React.FC = () => {
 			// authorizedPermissions: decoded?.authorization?.permissions,
 		});
 
-		const defaultloginSuccessMessage = intl.formatMessage({
-			id: 'pages.login.success',
-			defaultMessage: 'success',
-		});
-		message.success(defaultloginSuccessMessage);
+		message.success(i18nStrings.loginSuccess);
 		history.push('/dashboard');
 	};
 
@@ -66,11 +72,7 @@ const Login: React.FC = () => {
 			}
 			setCount(count + 1);
 			localStorage.setItem('failed', (count + 1).toString());
-			const defaultloginFailureMessage = intl.formatMessage({
-				id: 'pages.login.failure',
-				defaultMessage: 'failure',
-			});
-			message.error(defaultloginFailureMessage);
+			message.error(i18nStrings.loginFailure);
 		}
 		setSubmitting(false);
 	};
@@ -95,10 +97,7 @@ const Login: React.FC = () => {
 					<Tabs activeKey={type} onChange={setType}>
 						<Tabs.TabPane
 							key='account'
-							tab={intl.formatMessage({
-								id: 'pages.login.accountLogin.tab',
-								defaultMessage: 'tab',
-							})}
+							tab={i18nStrings.accountTab}
 						/>
 						{/* <Tabs.TabPane
               key="accountAdmin"
@@ -119,30 +118,21 @@ const Login: React.FC = () => {
 						>
 							<Form.Item label='' name='login' rules={[...rules.required]}>
 								<Input
-									placeholder={intl.formatMessage({
-										id: 'pages.login.username.placeholder',
-										defaultMessage: 'Nhập tên đăng nhập',
-									})}
+									placeholder={i18nStrings.usernamePlaceholder}
 									prefix={<UserOutlined className={styles.prefixIcon} />}
 									size='large'
 								/>
 							</Form.Item>
 							<Form.Item label='' name='password' rules={[...rules.required]}>
 								<Input.Password
-									placeholder={intl.formatMessage({
-										id: 'pages.login.password.placeholder',
-										defaultMessage: 'Nhập mật khẩu',
-									})}
+									placeholder={i18nStrings.passwordPlaceholder}
 									prefix={<LockOutlined className={styles.prefixIcon} />}
 									size='large'
 								/>
 							</Form.Item>
 
 							<Button type='primary' block size='large' loading={submitting}>
-								{intl.formatMessage({
-									id: 'pages.login.submit',
-									defaultMessage: 'submit',
-								})}
+								{i18nStrings.submitBtn}
 							</Button>
 						</Form>
 					) : null}

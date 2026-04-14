@@ -1,15 +1,16 @@
 import { Button, message, notification } from 'antd';
-import { useIntl } from 'umi';
 import defaultSettings from '../config/defaultSettings';
 
 const { pwa } = defaultSettings;
 const isHttps = document.location.protocol === 'https:';
 
+// PWA notification disabled - useIntl() cannot be called outside React components
 // if pwa is true
+/*
 if (pwa) {
   // Notify user if offline now
   window.addEventListener('sw.offline', () => {
-    message.warning(useIntl().formatMessage({ id: 'app.pwa.offline' }));
+    message.warning('You are currently offline');
   });
 
   // Pop up a prompt on the page asking the user if they want to use the latest version
@@ -47,18 +48,19 @@ if (pwa) {
           reloadSW();
         }}
       >
-        {useIntl().formatMessage({ id: 'app.pwa.serviceworker.updated.ok' })}
+        Deploy
       </Button>
     );
     notification.open({
-      message: useIntl().formatMessage({ id: 'app.pwa.serviceworker.updated' }),
-      description: useIntl().formatMessage({ id: 'app.pwa.serviceworker.updated.hint' }),
+      message: 'New Version Available',
+      description: 'Please refresh your page to use the latest version',
       btn,
       key,
       onClose: async () => null,
     });
   });
-} else if ('serviceWorker' in navigator && isHttps) {
+} else */
+if ('serviceWorker' in navigator && isHttps) {
   // unregister service worker
   const { serviceWorker } = navigator;
   if (serviceWorker.getRegistrations) {

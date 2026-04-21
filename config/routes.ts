@@ -54,6 +54,12 @@
 		icon: 'FileOutlined',
 		component: './Bai2',
 	},
+	{
+		path: '/bai7',
+		name: 'Bai7',
+		icon: 'FileOutlined',
+		component: './bai7/Blog',
+	},
 
 	// DANH MUC HE THONG
 	// {

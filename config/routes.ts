@@ -60,6 +60,12 @@
 		icon: 'FileOutlined',
 		component: './bai7/Blog',
 	},
+	{
+		path: '/th09',
+		name: 'TH09',
+		icon: 'FileOutlined',
+		component: './TH09',
+	},
 
 	// DANH MUC HE THONG
 	// {
